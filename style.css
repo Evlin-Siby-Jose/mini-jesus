@@ -1,0 +1,153 @@
+/* Soft, calming Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=Nunito:wght@400;600&display=swap');
+
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    /* Soft sky gradient, warm sunlight tones */
+    background: linear-gradient(135deg, #e0f2fe 0%, #f0fdf4 50%, #fef3c7 100%);
+    font-family: 'Nunito', sans-serif;
+    color: #4a4a4a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Character Styling */
+.character-container {
+    cursor: pointer;
+    z-index: 10;
+    transition: transform 0.2s ease;
+}
+
+#jesus-sprite {
+    width: 120px;
+    height: auto;
+    /* Gentle floating/breathing animation */
+    animation: float 4s ease-in-out infinite;
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1));
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+}
+
+/* Bounce and Glow animation for click */
+.clicked-anim {
+    animation: bounceGlow 0.5s ease !important;
+}
+
+@keyframes bounceGlow {
+    0% { transform: scale(1); filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1)); }
+    50% { transform: scale(1.1) translateY(-15px); filter: drop-shadow(0 0 15px rgba(253, 224, 71, 0.8)); }
+    100% { transform: scale(1); filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1)); }
+}
+
+/* Verse Card Styling */
+#verse-card {
+    position: absolute;
+    bottom: 60%; /* Float above Jesus */
+    max-width: 400px;
+    width: 85%;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 24px 32px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05), 0 4px 10px rgba(0, 0, 0, 0.03);
+    z-index: 20;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+    pointer-events: none;
+}
+
+/* Visible state */
+#verse-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+#verse-text {
+    font-family: 'Lora', serif;
+    font-size: 1.25rem;
+    line-height: 1.6;
+    margin: 0 0 15px 0;
+    color: #2d3748;
+}
+
+#verse-ref {
+    font-style: italic;
+    font-size: 0.95rem;
+    color: #718096;
+    margin: 0 0 20px 0;
+}
+
+/* Share Button */
+#share-btn {
+    background: #fef08a; /* Soft sunlight yellow */
+    color: #854d0e;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    transition: background 0.2s, transform 0.1s;
+}
+
+#share-btn:hover {
+    background: #fde047;
+}
+#share-btn:active {
+    transform: scale(0.95);
+}
+
+/* Footer Styling */
+footer {
+    position: absolute;
+    bottom: 30px;
+    font-size: 0.9rem;
+    color: #718096;
+    user-select: none;
+    opacity: 0.8;
+}
+
+/* Toast logic */
+#toast {
+    position: fixed;
+    bottom: 20px;
+    background: #4a5568;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    transition: opacity 0.3s;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 50;
+}
+
+#toast.show {
+    opacity: 1;
+}
+
+.hidden {
+    display: none !important;
+}

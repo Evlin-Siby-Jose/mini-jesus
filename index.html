@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peaceful Bible Verse</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Sound effect for click -->
+    <audio id="chime-sound" src="chime.wav" preload="auto"></audio>
+    
+    <div class="container">
+        <!-- Floating Verse Card -->
+        <div id="verse-card" class="hidden">
+            <p id="verse-text">"Come to me, all who labor and are heavy laden, and I will give you rest."</p>
+            <p id="verse-ref">— Matthew 11:28 (ESV-CE)</p>
+            <button id="share-btn">Share this verse</button>
+        </div>
+
+        <!-- Center Character -->
+        <div class="character-container">
+            <img id="jesus-sprite" src="pixel_jesus.webp" alt="Pixel Art Jesus">
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            ✝ Click Jesus to receive a verse
+        </footer>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="hidden">Link copied to clipboard!</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
